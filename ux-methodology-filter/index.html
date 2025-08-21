@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UX Methodology Selector</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+        @import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+
+        /* Material Design 3 CSS Variables */
+        :root {
+            /* Primary Colors */
+            --md-sys-color-primary: #6750A4;
+            --md-sys-color-on-primary: #FFFFFF;
+            --md-sys-color-primary-container: #EADDFF;
+            --md-sys-color-on-primary-container: #21005D;
+            
+            /* Secondary Colors */
+            --md-sys-color-secondary: #625B71;
+            --md-sys-color-on-secondary: #FFFFFF;
+            --md-sys-color-secondary-container: #E8DEF8;
+            --md-sys-color-on-secondary-container: #1D192B;
+            
+            /* Surface Colors */
+            --md-sys-color-surface: #FFFBFE;
+            --md-sys-color-on-surface: #1C1B1F;
+            --md-sys-color-surface-variant: #E7E0EC;
+            --md-sys-color-on-surface-variant: #49454F;
+            --md-sys-color-background: #FFFBFE;
+            --md-sys-color-on-background: #1C1B1F;
+            
+            /* Container Colors */
+            --md-sys-color-surface-container-lowest: #FFFFFF;
+            --md-sys-color-surface-container-low: #F7F2FA;
+            --md-sys-color-surface-container: #F3EDF7;
+            --md-sys-color-surface-container-high: #ECE6F0;
+            --md-sys-color-surface-container-highest: #E6E0E9;
+            
+            /* Outline Colors */
+            --md-sys-color-outline: #79747E;
+            --md-sys-color-outline-variant: #CAC4D0;
+            
+            /* Error Colors */
+            --md-sys-color-error: #B3261E;
+            --md-sys-color-on-error: #FFFFFF;
+            --md-sys-color-error-container: #F9DEDC;
+            --md-sys-color-on-error-container: #410E0B;
+            
+            /* Elevation */
+            --md-sys-elevation-level0: none;
+            --md-sys-elevation-level1: 0px 1px 2px 0px rgba(0, 0, 0, 0.3), 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+            --md-sys-elevation-level2: 0px 1px 2px 0px rgba(0, 0, 0, 0.3), 0px 2px 6px 2px rgba(0, 0, 0, 0.15);
+            --md-sys-elevation-level3: 0px 1px 3px 0px rgba(0, 0, 0, 0.3), 0px 4px 8px 3px rgba(0, 0, 0, 0.15);
+            
+            /* Shape */
+            --md-sys-shape-corner-none: 0px;
+            --md-sys-shape-corner-extra-small: 4px;
+            --md-sys-shape-corner-small: 8px;
+            --md-sys-shape-corner-medium: 12px;
+            --md-sys-shape-corner-large: 16px;
+            --md-sys-shape-corner-extra-large: 28px;
+        }
+
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.5;
+            color: var(--md-sys-color-on-background);
+            background-color: var(--md-sys-color-background);
+            font-size: 16px;
+            font-weight: 400;
+        }
+
+        /* App Container */
+        .app-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        .app-header {
+            background-color: var(--md-sys-color-primary);
+            color: var(--md-sys-color-on-primary);
+            padding: 24px;
+            box-shadow: var(--md-sys-elevation-level2);
+        }
+
+        .app-header-content {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .app-header h1 {
+            font-size: 32px;
+            font-weight: 400;
+            margin: 0;
+            letter-spacing: 0px;
+            white-space: nowrap;
+        }
+
+        .app-header p {
+            font-size: 16px;
+            font-weight: 400;
+            opacity: 0.9;
+            margin: 0;
+            line-height: 1.5;
+            flex: 1;
+            text-align: right;
+        }
+
+        /* Main Content */
+        .main-content {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 24px;
+            padding: 24px;
+            flex: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* Filters Sidebar */
+        .filters-sidebar {
+            background-color: var(--md-sys-color-surface-container);
+            border-radius: var(--md-sys-shape-corner-large);
+            padding: 24px;
+            box-shadow: var(--md-sys-elevation-level1);
+            height: fit-content;
+            position: sticky;
+            top: 24px;
+        }
+
+        .filters-header {
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--md-sys-color-outline-variant);
+        }
+
+        .filters-header h2 {
+            font-size: 22px;
+            font-weight: 400;
+            margin-bottom: 8px;
+            color: var(--md-sys-color-on-surface);
+        }
+
+        /* Filter Groups */
+        .filter-group {
+            margin-bottom: 24px;
+        }
+
+        .filter-group h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 12px;
+            color: var(--md-sys-color-on-surface);
+        }
+
+        .filter-group p {
+            font-size: 14px;
+            color: var(--md-sys-color-on-surface-variant);
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .filter-options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .filter-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0;
+        }
+
+        .filter-option input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--md-sys-color-primary);
+            border-radius: var(--md-sys-shape-corner-extra-small);
+        }
+
+        .filter-option label {
+            font-size: 14px;
+            font-weight: 400;
+            cursor: pointer;
+            flex: 1;
+            color: var(--md-sys-color-on-surface);
+            line-height: 1.4;
+        }
+
+        /* Mobile Filter Toggle */
+        .mobile-filter-toggle {
+            display: none;
+            background-color: var(--md-sys-color-primary);
+            color: var(--md-sys-color-on-primary);
+            border: none;
+            padding: 12px 24px;
+            border-radius: var(--md-sys-shape-corner-medium);
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            box-shadow: var(--md-sys-elevation-level1);
+            transition: all 0.2s ease;
+        }
+
+        .mobile-filter-toggle:hover {
+            box-shadow: var(--md-sys-elevation-level2);
+        }
+
+        /* Results Section */
+        .results-section {
+            background-color: var(--md-sys-color-surface);
+            border-radius: var(--md-sys-shape-corner-large);
+            overflow: hidden;
+        }
+
+        /* Active Filters Bar */
+        .active-filters-bar {
+            background-color: var(--md-sys-color-surface-container-low);
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--md-sys-color-outline-variant);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            min-height: 64px;
+        }
+
+        .active-filters-chips {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            flex: 1;
+        }
+
+        .filter-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--md-sys-color-secondary-container);
+            color: var(--md-sys-color-on-secondary-container);
+            padding: 6px 16px;
+            border-radius: var(--md-sys-shape-corner-small);
+            font-size: 14px;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-chip:hover {
+            background-color: var(--md-sys-color-secondary-container);
+            box-shadow: var(--md-sys-elevation-level1);
+        }
+
+        .filter-chip .material-icons {
+            font-size: 18px;
+        }
+
+        .no-active-filters {
+            color: var(--md-sys-color-on-surface-variant);
+            font-size: 14px;
+            font-style: italic;
+        }
+
+        .clear-all-btn {
+            background-color: var(--md-sys-color-error);
+            color: var(--md-sys-color-on-error);
+            border: none;
+            padding: 10px 24px;
+            border-radius: var(--md-sys-shape-corner-medium);
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            box-shadow: var(--md-sys-elevation-level1);
+        }
+
+        .clear-all-btn:hover:not(:disabled) {
+            box-shadow: var(--md-sys-elevation-level2);
+        }
+
+        .clear-all-btn:disabled {
+            background-color: var(--md-sys-color-surface-variant);
+            color: var(--md-sys-color-on-surface-variant);
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px;
+            border-bottom: 1px solid var(--md-sys-color-outline-variant);
+        }
+
+        .results-header h2 {
+            font-size: 22px;
+            font-weight: 400;
+            color: var(--md-sys-color-on-surface);
+        }
+
+        .results-count {
+            font-size: 14px;
+            color: var(--md-sys-color-on-surface-variant);
+            font-weight: 400;
+        }
+
+        /* Methodology Grid */
+        .methodology-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 24px;
+            padding: 24px;
+        }
+
+        /* Methodology Cards */
+        .methodology-card {
+            background-color: var(--md-sys-color-surface-container-low);
+            border: 1px solid var(--md-sys-color-outline-variant);
+            border-radius: var(--md-sys-shape-corner-large);
+            padding: 24px;
+            transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s ease-in-out;
+            cursor: pointer;
+            opacity: 1;
+            box-shadow: var(--md-sys-elevation-level1);
+        }
+
+        .methodology-card.fade-out {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .methodology-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--md-sys-elevation-level3);
+            border-color: var(--md-sys-color-primary);
+        }
+
+        .methodology-card h3 {
+            font-size: 20px;
+            font-weight: 500;
+            margin-bottom: 16px;
+            color: var(--md-sys-color-on-surface);
+            line-height: 1.3;
+        }
+
+        .methodology-card p {
+            font-size: 14px;
+            line-height: 1.5;
+            color: var(--md-sys-color-on-surface-variant);
+            margin-bottom: 16px;
+        }
+
+        .methodology-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .methodology-tag {
+            background-color: var(--md-sys-color-tertiary-container);
+            color: var(--md-sys-color-on-tertiary-container);
+            padding: 4px 12px;
+            border-radius: var(--md-sys-shape-corner-medium);
+            font-size: 12px;
+            font-weight: 500;
+            line-height: 1.2;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 48px 24px;
+            color: var(--md-sys-color-on-surface-variant);
+        }
+
+        .empty-state h3 {
+            font-size: 22px;
+            font-weight: 400;
+            margin-bottom: 16px;
+            color: var(--md-sys-color-on-surface);
+        }
+
+        .empty-state p {
+            font-size: 16px;
+            margin-bottom: 24px;
+            line-height: 1.5;
+        }
+
+        .clear-filters-btn {
+            background-color: var(--md-sys-color-primary);
+            color: var(--md-sys-color-on-primary);
+            border: none;
+            padding: 12px 24px;
+            border-radius: var(--md-sys-shape-corner-medium);
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            box-shadow: var(--md-sys-elevation-level1);
+        }
+
+        .clear-filters-btn:hover {
+            box-shadow: var(--md-sys-elevation-level2);
+        }
+
+        /* Mobile Filter Overlay */
+        .mobile-filter-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 1000;
+            backdrop-filter: blur(4px);
+        }
+
+        .mobile-filter-content {
+            background-color: var(--md-sys-color-surface);
+            height: 100%;
+            width: 100%;
+            max-width: 400px;
+            margin-left: auto;
+            padding: 24px;
+            overflow-y: auto;
+            box-shadow: var(--md-sys-elevation-level3);
+        }
+
+        .mobile-filter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--md-sys-color-outline-variant);
+        }
+
+        .close-mobile-filters {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--md-sys-color-on-surface-variant);
+            padding: 8px;
+            border-radius: var(--md-sys-shape-corner-medium);
+            transition: background-color 0.2s ease;
+        }
+
+        .close-mobile-filters:hover {
+            background-color: var(--md-sys-color-surface-variant);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                padding: 16px;
+                gap: 16px;
+            }
+            
+            .filters-sidebar {
+                display: none;
+            }
+            
+            .mobile-filter-toggle {
+                display: block;
+                margin-bottom: 16px;
+            }
+            
+            .methodology-grid {
+                grid-template-columns: 1fr;
+                padding: 16px;
+            }
+            
+            .app-header {
+                padding: 16px;
+            }
+
+            .app-header-content {
+                flex-direction: column;
+                gap: 12px;
+                text-align: center;
+            }
+
+            .app-header p {
+                text-align: center;
+            }
+            
+            .app-header h1 {
+                font-size: 28px;
+            }
+            
+            .results-header {
+                flex-direction: column;
+                gap: 16px;
+                align-items: stretch;
+                padding: 16px;
+            }
+
+            .active-filters-bar {
+                padding: 12px 16px;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 12px;
+                min-height: auto;
+            }
+
+            .active-filters-chips {
+                justify-content: flex-start;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .methodology-grid {
+                gap: 16px;
+                padding: 12px;
+            }
+            
+            .methodology-card {
+                padding: 16px;
+            }
+            
+            .app-header h1 {
+                font-size: 24px;
+            }
+
+            .active-filters-bar {
+                padding: 8px 12px;
+            }
+
+            .filter-chip {
+                font-size: 12px;
+                padding: 4px 12px;
+            }
+        }
+
+        /* Focus States */
+        .filter-option input[type="checkbox"]:focus {
+            outline: 2px solid var(--md-sys-color-primary);
+            outline-offset: 2px;
+        }
+
+        button:focus {
+            outline: 2px solid #667eea;
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="app-header-content">
+                <h1>UX Methodology</h1>
+                <p>Find the right UX methodology for your project by selecting filters that match your context and constraints.</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Filters Sidebar -->
+            <aside class="filters-sidebar" id="filtersSidebar">
+                <div class="filters-header">
+                    <h2>Filters</h2>
+                    <span class="active-filters-count" id="activeFiltersCount">0 filters active</span>
+                </div>
+                
+                <div class="filters-container" id="filtersContainer">
+                    <!-- Filters will be dynamically generated here -->
+                </div>
+            </aside>
+
+            <!-- Results Area -->
+            <section class="results-section">
+                <!-- Active Filters Bar -->
+                <div class="active-filters-bar" id="activeFiltersBar">
+                    <div class="active-filters-chips" id="activeFiltersChips">
+                        <!-- Active filter chips will be dynamically generated here -->
+                    </div>
+                    <button class="clear-all-btn" id="clearAllBtn" onclick="clearAllFilters()" disabled>
+                        Clear All
+                    </button>
+                </div>
+
+                <div class="results-header">
+                    <h2 id="resultsCount">20 methodologies match your criteria</h2>
+                    <button class="mobile-filter-toggle" id="mobileFilterToggle">
+                        <span>Filters</span>
+                    </button>
+                </div>
+                
+                <div class="methodology-grid" id="methodologyGrid">
+                    <!-- Methodology cards will be dynamically generated here -->
+                </div>
+
+                <!-- Empty State -->
+                <div class="empty-state" id="emptyState" style="display: none;">
+                    <h3>No methodologies match your current filters</h3>
+                    <p>Try removing some filters or selecting different options to see more results.</p>
+                    <button class="clear-filters-btn" onclick="clearAllFilters()">Clear All Filters</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Mobile Filter Overlay -->
+    <div class="mobile-filter-overlay" id="mobileFilterOverlay">
+        <div class="mobile-filter-content">
+            <div class="mobile-filter-header">
+                <h3>Filters</h3>
+                <button class="close-mobile-filters" id="closeMobileFilters">&times;</button>
+            </div>
+            <div class="mobile-filters-container" id="mobileFiltersContainer">
+                <!-- Mobile filters will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data embedded directly in the HTML
+        const methodologies = [
+            {
+                id: "design-thinking",
+                name: "Design Thinking",
+                description: "A human-centered approach to innovation that follows five phases: empathize, define, ideate, prototype, and test. It emphasizes understanding user needs deeply before generating creative solutions. This methodology encourages iterative problem-solving and cross-functional collaboration.",
+                filters: {
+                    maturity: ["Beginner", "Intermediate", "Advanced"],
+                    timeline: ["1-3 months", "3-6 months"],
+                    teamSize: ["Medium", "Large"],
+                    projectPhase: ["Discovery/Research", "Design/Ideation", "Development/Build", "Evaluation/Testing"],
+                    primaryGoal: ["Problem Solving", "Innovation"],
+                    organizationalStructure: ["Startup/Agile", "Traditional/Waterfall", "Hybrid", "Remote/Distributed"],
+                    budget: ["Moderate", "Substantial"],
+                    userAccess: ["Good access", "Embedded with users"],
+                    riskTolerance: ["Moderate risk", "High risk"],
+                    stakeholderInvolvement: ["Collaborative", "Co-creation"]
+                }
+            },
+            {
+                id: "human-centered-design",
+                name: "Human-Centered Design (HCD)",
+                description: "A design philosophy that prioritizes understanding users' needs, behaviors, and contexts throughout the entire design process. It involves extensive user research and continuous validation to ensure solutions truly serve human needs. HCD emphasizes empathy and user involvement at every stage of development.",
+                filters: {
+                    maturity: ["Beginner", "Intermediate", "Advanced", "Expert"],
+                    timeline: ["3-6 months", "6+ months"],
+                    teamSize: ["Medium", "Large"],
+                    projectPhase: ["Discovery/Research", "Design/Ideation", "Evaluation/Testing"],
+                    primaryGoal: ["User Research", "Problem Solving"],
+                    organizationalStructure: ["Startup/Agile", "Traditional/Waterfall", "Hybrid", "Remote/Distributed"],
+                    budget: ["Moderate", "Substantial"],
+                    userAccess: ["Good access", "Embedded with users"],
+                    riskTolerance: ["Risk-averse", "Moderate risk"],
+                    stakeholderInvolvement: ["Consultative", "Collaborative"]
+                }
+            },
+            {
+                id: "double-diamond",
+                name: "Double Diamond",
+                description: "A structured design process framework divided into four phases: discover, define, develop, and deliver, represented as two diamond shapes. The first diamond focuses on exploring and defining the right problem, while the second focuses on developing and delivering the right solution. It emphasizes both divergent thinking (exploring possibilities) and convergent thinking (focusing on solutions).",
+                filters: {
+                    maturity: ["Intermediate", "Advanced"],
+                    timeline: ["3-6 months", "6+ months"],
+                    teamSize: ["Medium", "Large"],
+                    projectPhase: ["Discovery/Research", "Design/Ideation", "Development/Build", "Evaluation/Testing"],
+                    primaryGoal: ["Problem Solving", "Innovation"],
+                    organizationalStructure: ["Traditional/Waterfall", "Hybrid"],
+                    budget: ["Moderate", "Substantial"],
+                    userAccess: ["Good access"],
+                    riskTolerance: ["Risk-averse", "Moderate risk"],
+                    stakeholderInvolvement: ["Consultative", "Collaborative"]
+                }
+            },
+            {
+                id: "design-sprint",
+                name: "Design Sprint",
+                description: "A time-constrained, five-day process for rapidly prototyping and testing ideas with users. Developed by Google Ventures, it compresses months of work into a single week through structured daily activities. Teams move from problem identification to validated learning through sketching, deciding, prototyping, and testing.",
+                filters: {
+                    maturity: ["Intermediate", "Advanced"],
+                    timeline: ["1-2 weeks"],
+                    teamSize: ["Small", "Medium"],
+                    projectPhase: ["Design/Ideation", "Evaluation/Testing"],
+                    primaryGoal: ["Innovation", "Problem Solving"],
+                    organizationalStructure: ["Startup/Agile", "Hybrid"],
+                    budget: ["Minimal", "Moderate"],
+                    userAccess: ["Limited access", "Good access"],
+                    riskTolerance: ["Moderate risk", "High risk"],
+                    stakeholderInvolvement: ["Minimal", "Consultative"]
+                }
+            },
+            {
+                id: "lean-ux",
+                name: "Lean UX",
+                description: "An approach that emphasizes rapid experimentation and learning over comprehensive documentation and upfront planning. It focuses on building minimum viable products (MVPs) to test assumptions quickly and iterate based on user feedback. Lean UX integrates closely with agile development practices and emphasizes outcomes over outputs.",
+                filters: {
+                    maturity: ["Intermediate", "Advanced"],
+                    timeline: ["1-3 months"],
+                    teamSize: ["Small", "Medium"],
+                    projectPhase: ["Design/Ideation", "Development/Build", "Evaluation/Testing"],
+                    primaryGoal: ["Optimization", "Problem Solving"],
+                    organizationalStructure: ["Startup/Agile"],
+                    budget: ["Minimal", "Moderate"],
+                    userAccess: ["Limited access", "Good access"],
+                    riskTolerance: ["Moderate risk", "High risk"],
+                    stakeholderInvolvement: ["Minimal", "Consultative"]
+                }
+            },
+            {
+                id: "agile-ux",
+                name: "Agile UX",
+                description: "The integration of user experience design practices within agile software development methodologies. It adapts traditional UX methods to work within short development sprints and emphasizes collaboration between designers and developers. This approach balances user needs with technical constraints and delivery timelines.",
+                filters: {
+                    maturity: ["Intermediate", "Advanced", "Expert"],
+                    timeline: ["1-3 months"],
+                    teamSize: ["Medium", "Large"],
+                    projectPhase: ["Development/Build", "Evaluation/Testing"],
+                    primaryGoal: ["Optimization", "Problem Solving"],
+                    organizationalStructure: ["Startup/Agile", "Hybrid"],
+                    budget: ["Moderate", "Substantial"],
+                    userAccess: ["Limited access", "Good access"],
+                    riskTolerance: ["Moderate risk", "High risk"],
+                    stakeholderInvolvement: ["Consultative", "Collaborative"]
+                }
+            },
+            {
+                id: "shape-up",
+                name: "Shape Up",
+                description: "Basecamp's product development methodology that works in six-week cycles with built-in 'circuit breakers' to prevent runaway projects. It emphasizes shaping work upfront, giving teams autonomy during execution, and including cool-down periods for reflection. The approach focuses on shipping meaningful improvements rather than following rigid feature roadmaps.",
+                filters: {
+                    maturity: ["Advanced", "Expert"],
+                    timeline: ["6+ months"],
+                    teamSize: ["Small", "Medium"],
+                    projectPhase: ["Development/Build", "Evaluation/Testing"],
+                    primaryGoal: ["Optimization", "Innovation"],
+                    organizationalStructure: ["Startup/Agile"],
+                    budget: ["Moderate", "Substantial"],
+                    userAccess: ["Limited access", "Good access"],
+                    riskTolerance: ["High risk", "Innovation-focused"],
+                    stakeholderInvolvement: ["Minimal", "Consultative"]
+                }
+            },
+            {
+                id: "product-engineering-model",
+                name: "Product Engineering Model",
+                description: "A systematic approach to product development that integrates engineering principles with user-centered design throughout the product lifecycle. It emphasizes technical feasibility alongside user needs and business goals. This methodology focuses on creating scalable, maintainable solutions through structured development processes.",
+                filters: {
+                    maturity: ["Intermediate", "Advanced"],
+                    timeline: ["3-6 months", "6+ months"],
+                    teamSize: ["Medium", "Large"],
+                    projectPhase: ["Discovery/Research", "Design/Ideation", "Development/Build", "Evaluation/Testing"],
+                    primaryGoal: ["Problem Solving", "Optimization"],
+                    organizationalStructure: ["Traditional/Waterfall", "Hybrid"],
+                    budget: ["Substantial"],
+                    userAccess: ["Good access"],
+                    riskTolerance: ["Risk-averse", "Moderate risk"],
+                    stakeholderInvolvement: ["Consultative", "Collaborative"]
+                }
+            },
+            {
+                id: "jobs-to-be-done",
+                name: "Jobs-to-be-Done (JTBD)",
+                description: "A framework that focuses on understanding what customers are trying to accomplish (their 'job') rather than just their demographics or preferences. It helps identify the underlying motivations and desired outcomes that drive customer behavior. JTBD guides innovation by revealing unmet needs and improvement opportunities in existing solutions.",
+                filters: {
+                    maturity: ["Intermediate", "Advanced", "Expert"],
+                    timeline: ["1-3 months", "3-6 months"],
+                    teamSize: ["Small", "Medium"],
+                    projectPhase: ["Discovery/Research", "Design/Ideation"],
+                    primaryGoal: ["User Research", "Innovation"],
+                    organizationalStructure: ["Startup/Agile", "Traditional/Waterfall", "Hybrid", "Remote/Distributed"],
+                    budget: ["Moderate", "Substantial"],
+                    userAccess: ["Good access", "Embedded with users"],
+                    riskTolerance: ["Moderate risk", "High risk"],
+                    stakeholderInvolvement: ["Consultative", "Collaborative"]
+                }
+            },
+            {
+                id: "outcome-driven-innovation",
+                name: "Outcome-Driven Innovation (ODI)",
+                description: "A systematic approach to innovation that identifies all the jobs customers want to accomplish and the metrics they use to measure success. It uses quantitative research to discover which job steps are underserved by existing solutions. ODI provides a data-driven foundation for prioritizing innovation opportunities and developing breakthrough products.",
+                filters: {
+                    maturity: ["Advanced", "Expert"],
+                    timeline: ["3-6 months", "6+ months"],
+                    teamSize: ["Medium", "Large"],
+                    projectPhase: ["Discovery/Research", "Design/Ideation"],
+                    primaryGoal: ["Innovation", "User Research"],
+                    organizationalStructure: ["Traditional/Waterfall", "Hybrid"],
+                    budget: ["Substantial", "Unlimited"],
+                    userAccess: ["Good access", "Embedded with users"],
+                    riskTolerance: ["Moderate risk", "Innovation-focused"],
+                    stakeholderInvolvement: ["Collaborative", "Co-creation"]
+                }
+            },
+            {
+                id: "design-systems-thinking",
+                name: "Design Systems Thinking",
+                description: "An approach to creating scalable, consistent design languages and component libraries across an organization's products. It focuses on building reusable patterns, guidelines, and tools that ensure coherent user experiences. Design systems thinking emphasizes governance, documentation, and cross-team collaboration to maintain consistency at scale.",
+                filters: {
+                    maturity: ["Advanced", "Expert"],
+                    timeline: ["6+ months"],
+                    teamSize: ["Large", "Cross-functional"],
+                    projectPhase: ["Design/Ideation", "Development/Build"],
+                    primaryGoal: ["Optimization", "Problem Solving"],
+                    organizationalStructure: ["Startup/Agile", "Traditional/Waterfall", "Hybrid", "Remote/Distributed"],
+                    budget: ["Substantial", "Unlimited"],
+                    userAccess: ["Limited access", "Good access"],
+                    riskTolerance: ["Risk-averse", "Moderate risk"],
+                    stakeholderInvolvement: ["Collaborative", "Co-creation"]
+                }
+            },
+            {
+                id: "participatory-design",
+                name: "Participatory Design",
+                description: "A methodology that actively involves users as co-designers throughout the design process rather than just as research subjects. Participants contribute their expertise and perspectives to shape solutions that better meet their needs. This approach democratizes design decisions and often leads to more innovative and contextually appropriate solutions.",
+                filters: {
+                    maturity: ["Intermediate", "Advanced"],
+                    timeline: ["3-6 months", "6+ months"],
+                    teamSize: ["Medium", "Large"],
+                    projectPhase: ["Discovery/Research", "Design/Ideation"],
+                    primaryGoal: ["User Research", "Innovation"],
+                    organizationalStructure: ["Startup/Agile", "Traditional/Waterfall", "Hybrid", "Remote/Distributed"],
+                    budget: ["Moderate", "Substantial"],
+                    userAccess: ["Embedded with users"],
+                    riskTolerance: ["Moderate risk", "High risk"],
+                    stakeholderInvolvement: ["Co-creation"]
+                }
+            },
+            {
+                id: "contextual-inquiry",
+                name: "Contextual Inquiry",
+                description: "A user research method that involves observing and interviewing users in their natural work environment while they perform real tasks. Researchers act as apprentices, learning from users about their workflows, challenges, and workarounds. This method provides rich insights into actual user behavior rather than reported behavior.",
+                filters: {
+                    maturity: ["Intermediate", "Advanced", "Expert"],
+                    timeline: ["1-3 months"],
+                    teamSize: ["Small", "Medium"],
+                    projectPhase: ["Discovery/Research"],
+                    primaryGoal: ["User Research"],
+                    organizationalStructure: ["Startup/Agile", "Traditional/Waterfall", "Hybrid", "Remote/Distributed"],
+                    budget: ["Moderate", "Substantial"],
+                    userAccess: ["Embedded with users"],
+                    riskTolerance: ["Risk-averse", "Moderate risk"],
+                    stakeholderInvolvement: ["Minimal", "Consultative"]
+                }
+            },
+            {
+                id: "ethnographic-research",
+                name: "Ethnographic Research",
+                description: "An in-depth research approach borrowed from anthropology that involves immersing researchers in users' cultural and social contexts over extended periods. It seeks to understand the deeper cultural factors that influence user behavior and decision-making. Ethnographic research reveals insights that traditional research methods might miss by uncovering unspoken needs and cultural nuances.",
+                filters: {
+                    maturity: ["Advanced", "Expert"],
+                    timeline: ["3-6 months", "6+ months"],
+                    teamSize: ["Small", "Medium"],
+                    projectPhase: ["Discovery/Research"],
+                    primaryGoal: ["User Research"],
+                    organizationalStructure: ["Startup/Agile", "Traditional/Waterfall", "Hybrid", "Remote/Distributed"],
+                    budget: ["Substantial", "Unlimited"],
+                    userAccess: ["Embedded with users"],
+                    riskTolerance: ["Moderate risk", "High risk"],
+                    stakeholderInvolvement: ["Minimal", "Consultative"]
+                }
+            },
+            {
+                id: "service-design",
+                name: "Service Design",
+                description: "A holistic approach to designing entire service ecosystems, including all touchpoints, interactions, and behind-the-scenes processes. It considers the end-to-end user journey across multiple channels and stakeholders. Service design emphasizes orchestrating all elements of a service to create seamless, valuable experiences for users.",
+                filters: {
+                    maturity: ["Advanced", "Expert"],
+                    timeline: ["6+ months"],
+                    teamSize: ["Large", "Cross-functional"],
+                    projectPhase: ["Discovery/Research", "Design/Ideation", "Development/Build"],
+                    primaryGoal: ["Innovation", "Problem Solving"],
+                    organizationalStructure: ["Startup/Agile", "Traditional/Waterfall", "Hybrid", "Remote/Distributed"],
+                    budget: ["Substantial", "Unlimited"],
+                    userAccess: ["Good access", "Embedded with users"],
+                    riskTolerance: ["Moderate risk", "Innovation-focused"],
+                    stakeholderInvolvement: ["Collaborative", "Co-creation"]
+                }
+            },
+            {
+                id: "experience-mapping",
+                name: "Experience Mapping",
+                description: "A visualization technique that documents the user's journey through a product or service, including their actions, thoughts, and emotions at each touchpoint. It helps teams understand the complete user experience and identify pain points and opportunities for improvement. Experience maps create shared understanding across teams and guide strategic design decisions.",
+                filters: {
+                    maturity: ["Beginner", "Intermediate", "Advanced"],
+                    timeline: ["1-3 months"],
+                    teamSize: ["Small", "Medium"],
+                    projectPhase: ["Discovery/Research", "Design/Ideation"],
+                    primaryGoal: ["User Research", "Problem Solving"],
+                    organizationalStructure: ["Startup/Agile", "Traditional/Waterfall", "Hybrid", "Remote/Distributed"],
+                    budget: ["Minimal", "Moderate"],
+                    userAccess: ["Limited access", "Good access"],
+                    riskTolerance: ["Risk-averse", "Moderate risk"],
+                    stakeholderInvolvement: ["Consultative", "Collaborative"]
+                }
+            },
+            {
+                id: "usability-testing",
+                name: "Usability Testing",
+                description: "A research method that involves observing real users as they attempt to complete tasks with a product or prototype. It identifies usability problems, measures task completion rates, and gathers qualitative feedback about the user experience. Usability testing provides direct evidence of how well a design works for its intended users.",
+                filters: {
+                    maturity: ["Beginner", "Intermediate", "Advanced", "Expert"],
+                    timeline: ["1-2 weeks", "1-3 months"],
+                    teamSize: ["Small", "Medium"],
+                    projectPhase: ["Evaluation/Testing"],
+                    primaryGoal: ["Optimization", "User Research"],
+                    organizationalStructure: ["Startup/Agile", "Traditional/Waterfall", "Hybrid", "Remote/Distributed"],
+                    budget: ["Minimal", "Moderate"],
+                    userAccess: ["Limited access", "Good access"],
+                    riskTolerance: ["Risk-averse", "Moderate risk"],
+                    stakeholderInvolvement: ["Minimal", "Consultative"]
+                }
+            },
+            {
+                id: "ab-testing",
+                name: "A/B Testing",
+                description: "A quantitative research method that compares two or more versions of a design element to determine which performs better based on specific metrics. Users are randomly assigned to different versions, and their behavior is measured to identify the most effective option. A/B testing provides statistical evidence for design decisions and helps optimize user experiences.",
+                filters: {
+                    maturity: ["Intermediate", "Advanced", "Expert"],
+                    timeline: ["1-3 months"],
+                    teamSize: ["Small", "Medium"],
+                    projectPhase: ["Evaluation/Testing", "Development/Build"],
+                    primaryGoal: ["Optimization"],
+                    organizationalStructure: ["Startup/Agile", "Hybrid"],
+                    budget: ["Moderate", "Substantial"],
+                    userAccess: ["No direct access", "Limited access"],
+                    riskTolerance: ["Risk-averse", "Moderate risk"],
+                    stakeholderInvolvement: ["Minimal", "Consultative"]
+                }
+            },
+            {
+                id: "heuristic-evaluation",
+                name: "Heuristic Evaluation",
+                description: "An expert review method where usability specialists evaluate a product against established usability principles (heuristics). It's a quick and cost-effective way to identify potential usability problems without involving users. Multiple evaluators typically conduct independent reviews to ensure comprehensive coverage of potential issues.",
+                filters: {
+                    maturity: ["Beginner", "Intermediate", "Advanced"],
+                    timeline: ["1-2 weeks"],
+                    teamSize: ["Small"],
+                    projectPhase: ["Evaluation/Testing"],
+                    primaryGoal: ["Optimization", "Problem Solving"],
+                    organizationalStructure: ["Startup/Agile", "Traditional/Waterfall", "Hybrid", "Remote/Distributed"],
+                    budget: ["Minimal"],
+                    userAccess: ["No direct access"],
+                    riskTolerance: ["Risk-averse"],
+                    stakeholderInvolvement: ["Minimal", "Consultative"]
+                }
+            },
+            {
+                id: "cognitive-walkthroughs",
+                name: "Cognitive Walkthroughs",
+                description: "A usability evaluation method that involves experts stepping through a user interface to evaluate how easy it is for users to accomplish specific tasks. Evaluators consider the user's goals, knowledge, and likely actions at each step of the interaction. This method is particularly effective for identifying problems with task flows and information architecture.",
+                filters: {
+                    maturity: ["Intermediate", "Advanced"],
+                    timeline: ["1-2 weeks"],
+                    teamSize: ["Small"],
+                    projectPhase: ["Evaluation/Testing"],
+                    primaryGoal: ["Optimization", "Problem Solving"],
+                    organizationalStructure: ["Startup/Agile", "Traditional/Waterfall", "Hybrid", "Remote/Distributed"],
+                    budget: ["Minimal", "Moderate"],
+                    userAccess: ["No direct access"],
+                    riskTolerance: ["Risk-averse", "Moderate risk"],
+                    stakeholderInvolvement: ["Minimal", "Consultative"]
+                }
+            }
+        ];
+
+        const filterConfig = {
+            maturity: {
+                label: "Organization Maturity Level",
+                options: ["Beginner", "Intermediate", "Advanced", "Expert"],
+                description: "Your organization's experience with UX practices"
+            },
+            timeline: {
+                label: "Timeline Available",
+                options: ["1-2 weeks", "1-3 months", "3-6 months", "6+ months"],
+                description: "Time available for this project"
+            },
+            teamSize: {
+                label: "Team Size & Resources",
+                options: ["Small", "Medium", "Large", "Cross-functional"],
+                description: "Size and composition of your team"
+            },
+            projectPhase: {
+                label: "Project Phase",
+                options: ["Discovery/Research", "Design/Ideation", "Development/Build", "Evaluation/Testing"],
+                description: "Current phase of your project"
+            },
+            primaryGoal: {
+                label: "Primary Goal",
+                options: ["User Research", "Problem Solving", "Innovation", "Optimization"],
+                description: "Main objective you want to achieve"
+            },
+            organizationalStructure: {
+                label: "Organizational Structure",
+                options: ["Startup/Agile", "Traditional/Waterfall", "Hybrid", "Remote/Distributed"],
+                description: "How your organization operates"
+            },
+            budget: {
+                label: "Budget/Resource Constraints",
+                options: ["Minimal", "Moderate", "Substantial", "Unlimited"],
+                description: "Available budget and resources"
+            },
+            userAccess: {
+                label: "User Access/Availability",
+                options: ["No direct access", "Limited access", "Good access", "Embedded with users"],
+                description: "How easily you can reach your users"
+            },
+            riskTolerance: {
+                label: "Risk Tolerance",
+                options: ["Risk-averse", "Moderate risk", "High risk", "Innovation-focused"],
+                description: "Comfort level with experimental approaches"
+            },
+            stakeholderInvolvement: {
+                label: "Stakeholder Involvement Level",
+                options: ["Minimal", "Consultative", "Collaborative", "Co-creation"],
+                description: "How involved stakeholders want to be"
+            }
+        };
+
+        // Application logic
+        class UXMethodologyFilter {
+            constructor() {
+                this.methodologies = methodologies;
+                this.filterConfig = filterConfig;
+                this.activeFilters = {};
+                this.filteredMethodologies = [...methodologies];
+                
+                this.init();
+            }
+
+            init() {
+                this.renderFilters();
+                this.renderMethodologies();
+                this.bindEvents();
+                this.updateResultsCount();
+                this.renderActiveFilterChips();
+            }
+
+            bindEvents() {
+                // Clear all filters button
+                document.getElementById('clearAllBtn').addEventListener('click', () => {
+                    this.clearAllFilters();
+                });
+
+                // Mobile filter toggle
+                document.getElementById('mobileFilterToggle').addEventListener('click', () => {
+                    this.toggleMobileFilters();
+                });
+
+                // Close mobile filters
+                document.getElementById('closeMobileFilters').addEventListener('click', () => {
+                    this.closeMobileFilters();
+                });
+
+                // Close mobile filters on overlay click
+                document.getElementById('mobileFilterOverlay').addEventListener('click', (e) => {
+                    if (e.target === e.currentTarget) {
+                        this.closeMobileFilters();
+                    }
+                });
+            }
+
+            renderFilters() {
+                const filtersContainer = document.getElementById('filtersContainer');
+                const mobileFiltersContainer = document.getElementById('mobileFiltersContainer');
+                
+                let filtersHTML = '';
+
+                Object.entries(this.filterConfig).forEach(([key, config]) => {
+                    const filterGroupHTML = `
+                        <div class="filter-group">
+                            <h3>${config.label}</h3>
+                            <p>${config.description}</p>
+                            <div class="filter-options">
+                                ${config.options.map(option => `
+                                    <div class="filter-option">
+                                        <input 
+                                            type="checkbox" 
+                                            id="${key}-${this.sanitizeId(option)}" 
+                                            value="${option}"
+                                            data-filter-key="${key}"
+                                        >
+                                        <label for="${key}-${this.sanitizeId(option)}">${option}</label>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                    filtersHTML += filterGroupHTML;
+                });
+
+                filtersContainer.innerHTML = filtersHTML;
+                mobileFiltersContainer.innerHTML = filtersHTML;
+
+                // Add event listeners to checkboxes
+                document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                    checkbox.addEventListener('change', (e) => this.handleFilterChange(e));
+                });
+            }
+
+            sanitizeId(str) {
+                return str.toLowerCase().replace(/[^a-z0-9]/g, '-');
+            }
+
+            handleFilterChange(event) {
+                const filterKey = event.target.dataset.filterKey;
+                const filterValue = event.target.value;
+                const isChecked = event.target.checked;
+
+                if (!this.activeFilters[filterKey]) {
+                    this.activeFilters[filterKey] = [];
+                }
+
+                if (isChecked) {
+                    this.activeFilters[filterKey].push(filterValue);
+                } else {
+                    this.activeFilters[filterKey] = this.activeFilters[filterKey].filter(
+                        value => value !== filterValue
+                    );
+                    if (this.activeFilters[filterKey].length === 0) {
+                        delete this.activeFilters[filterKey];
+                    }
+                }
+
+                // Sync checkboxes between desktop and mobile
+                this.syncCheckboxes(filterKey, filterValue, isChecked);
+
+                this.applyFilters();
+                this.updateActiveFiltersCount();
+            }
+
+            syncCheckboxes(filterKey, filterValue, isChecked) {
+                const desktopCheckbox = document.querySelector(`#filtersContainer input[data-filter-key="${filterKey}"][value="${filterValue}"]`);
+                const mobileCheckbox = document.querySelector(`#mobileFiltersContainer input[data-filter-key="${filterKey}"][value="${filterValue}"]`);
+                
+                if (desktopCheckbox) desktopCheckbox.checked = isChecked;
+                if (mobileCheckbox) mobileCheckbox.checked = isChecked;
+            }
+
+            updateCheckboxState(filterKey, filterValue, isChecked) {
+                const desktopCheckbox = document.querySelector(`#filtersContainer input[data-filter-key="${filterKey}"][value="${filterValue}"]`);
+                const mobileCheckbox = document.querySelector(`#mobileFiltersContainer input[data-filter-key="${filterKey}"][value="${filterValue}"]`);
+                
+                if (desktopCheckbox) desktopCheckbox.checked = isChecked;
+                if (mobileCheckbox) mobileCheckbox.checked = isChecked;
+            }
+
+            applyFilters() {
+                if (Object.keys(this.activeFilters).length === 0) {
+                    this.filteredMethodologies = [...this.methodologies];
+                } else {
+                    this.filteredMethodologies = this.methodologies.filter(methodology => {
+                        return Object.entries(this.activeFilters).every(([filterKey, filterValues]) => {
+                            return filterValues.some(filterValue => 
+                                methodology.filters[filterKey] && 
+                                methodology.filters[filterKey].includes(filterValue)
+                            );
+                        });
+                    });
+                }
+
+                this.renderMethodologiesWithAnimation();
+                this.updateResultsCount();
+            }
+
+            renderMethodologiesWithAnimation() {
+                const methodologyGrid = document.getElementById('methodologyGrid');
+                const emptyState = document.getElementById('emptyState');
+                const existingCards = methodologyGrid.querySelectorAll('.methodology-card');
+
+                // If no methodologies match, fade out all cards and show empty state
+                if (this.filteredMethodologies.length === 0) {
+                    // Fade out existing cards
+                    existingCards.forEach(card => {
+                        card.classList.add('fade-out');
+                    });
+
+                    // Show empty state after fade out
+                    setTimeout(() => {
+                        methodologyGrid.style.display = 'none';
+                        emptyState.style.display = 'block';
+                    }, 200);
+                    return;
+                }
+
+                // Hide empty state if it's showing
+                emptyState.style.display = 'none';
+                methodologyGrid.style.display = 'grid';
+
+                // Get IDs of methodologies that should be visible
+                const visibleIds = new Set(this.filteredMethodologies.map(m => m.id));
+                
+                // First, fade out cards that should be hidden
+                existingCards.forEach(card => {
+                    const methodologyId = card.dataset.methodologyId;
+                    if (!visibleIds.has(methodologyId)) {
+                        card.classList.add('fade-out');
+                    } else {
+                        card.classList.remove('fade-out');
+                    }
+                });
+
+                // After fade out transition, update the grid
+                setTimeout(() => {
+                    this.renderMethodologies();
+                }, 200);
+            }
+
+            renderMethodologies() {
+                const methodologyGrid = document.getElementById('methodologyGrid');
+                const emptyState = document.getElementById('emptyState');
+
+                if (this.filteredMethodologies.length === 0) {
+                    methodologyGrid.style.display = 'none';
+                    emptyState.style.display = 'block';
+                    return;
+                }
+
+                methodologyGrid.style.display = 'grid';
+                emptyState.style.display = 'none';
+
+                const methodologiesHTML = this.filteredMethodologies.map(methodology => `
+                    <div class="methodology-card" data-methodology-id="${methodology.id}">
+                        <h3>${methodology.name}</h3>
+                        <p>${methodology.description}</p>
+                        <div class="methodology-tags">
+                            ${this.getMethodologyTags(methodology).map(tag => 
+                                `<span class="methodology-tag">${tag}</span>`
+                            ).join('')}
+                        </div>
+                    </div>
+                `).join('');
+
+                methodologyGrid.innerHTML = methodologiesHTML;
+
+                // Trigger fade-in animation for new cards
+                const newCards = methodologyGrid.querySelectorAll('.methodology-card');
+                newCards.forEach((card, index) => {
+                    card.style.opacity = '0';
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                    }, index * 20); // Stagger the fade-in slightly
+                });
+            }
+
+            getMethodologyTags(methodology) {
+                const tags = [];
+                
+                // Add timeline tag
+                if (methodology.filters.timeline && methodology.filters.timeline.length > 0) {
+                    tags.push(methodology.filters.timeline[0]);
+                }
+                
+                // Add team size tag
+                if (methodology.filters.teamSize && methodology.filters.teamSize.length > 0) {
+                    tags.push(methodology.filters.teamSize[0]);
+                }
+                
+                // Add primary goal tag
+                if (methodology.filters.primaryGoal && methodology.filters.primaryGoal.length > 0) {
+                    tags.push(methodology.filters.primaryGoal[0]);
+                }
+
+                return tags.slice(0, 3); // Limit to 3 tags
+            }
+
+            updateResultsCount() {
+                const resultsCount = document.getElementById('resultsCount');
+                const count = this.filteredMethodologies.length;
+                const methodologyText = count === 1 ? 'methodology' : 'methodologies';
+                resultsCount.textContent = `${count} ${methodologyText} match your criteria`;
+            }
+
+            updateActiveFiltersCount() {
+                const activeFiltersCount = document.getElementById('activeFiltersCount');
+                const clearAllBtn = document.getElementById('clearAllBtn');
+                
+                const totalActiveFilters = Object.values(this.activeFilters).reduce(
+                    (total, filters) => total + filters.length, 0
+                );
+
+                const filterText = totalActiveFilters === 1 ? 'filter' : 'filters';
+                activeFiltersCount.textContent = `${totalActiveFilters} ${filterText} active`;
+                
+                clearAllBtn.disabled = totalActiveFilters === 0;
+                
+                // Update filter chips
+                this.renderActiveFilterChips();
+            }
+
+            renderActiveFilterChips() {
+                const activeFiltersChips = document.getElementById('activeFiltersChips');
+                
+                if (Object.keys(this.activeFilters).length === 0) {
+                    activeFiltersChips.innerHTML = '<span class="no-active-filters">No active filters</span>';
+                    return;
+                }
+
+                let chipsHTML = '';
+                
+                Object.entries(this.activeFilters).forEach(([filterKey, filterValues]) => {
+                    const filterConfig = this.filterConfig[filterKey];
+                    
+                    filterValues.forEach(value => {
+                        chipsHTML += `
+                            <button class="filter-chip" onclick="app.removeFilterChip('${filterKey}', '${value}')">
+                                ${value}
+                                <span class="material-icons">close</span>
+                            </button>
+                        `;
+                    });
+                });
+
+                activeFiltersChips.innerHTML = chipsHTML;
+            }
+
+            removeFilterChip(filterKey, value) {
+                if (this.activeFilters[filterKey]) {
+                    this.activeFilters[filterKey] = this.activeFilters[filterKey].filter(v => v !== value);
+                    
+                    // Remove the filter key if no values left
+                    if (this.activeFilters[filterKey].length === 0) {
+                        delete this.activeFilters[filterKey];
+                    }
+                    
+                    // Update the corresponding checkboxes
+                    this.updateCheckboxState(filterKey, value, false);
+                    
+                    this.applyFilters();
+                    this.updateActiveFiltersCount();
+                }
+            }
+
+            clearAllFilters() {
+                this.activeFilters = {};
+                
+                // Uncheck all checkboxes
+                document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                    checkbox.checked = false;
+                });
+
+                this.applyFilters();
+                this.updateActiveFiltersCount();
+            }
+
+            toggleMobileFilters() {
+                const overlay = document.getElementById('mobileFilterOverlay');
+                overlay.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+            }
+
+            closeMobileFilters() {
+                const overlay = document.getElementById('mobileFilterOverlay');
+                overlay.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Global function for clearing filters (used in empty state)
+        function clearAllFilters() {
+            app.clearAllFilters();
+        }
+
+        // Initialize the application when the page loads
+        let app;
+        document.addEventListener('DOMContentLoaded', function() {
+            app = new UXMethodologyFilter();
+        });
+    </script>
+</body>
+</html>

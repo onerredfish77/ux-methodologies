@@ -1,0 +1,21 @@
+{
+  "name": "ux-methodology-filter",
+  "version": "1.0.0",
+  "description": "An interactive web application that helps organizations select appropriate UX methodologies based on their specific context, constraints, and goals.",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "ux",
+    "methodology",
+    "filter",
+    "design",
+    "user-experience"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {},
+  "dependencies": {}
+}
